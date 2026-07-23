@@ -1,0 +1,41 @@
+name: Deploy to Zoho Catalyst Slate
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install and Build React App
+        run: |
+          cd LankaExpressERP
+          npm install
+          npm run build
+
+      - name: Install Catalyst CLI
+        run: npm install -g zcatalyst-cli
+
+      - name: Authenticate Catalyst CLI
+        env:
+          CLIENT_ID: ${{ secrets.CATALYST_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CATALYST_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CATALYST_REFRESH_TOKEN }}
+        run: |
+          mkdir -p ~/.catalyst-cli
+          echo '{"client_id":"'"$CLIENT_ID"'","client_secret":"'"$CLIENT_SECRET"'","refresh_token":"'"$REFRESH_TOKEN"'"}' > ~/.catalyst-cli/config.json
+
+      - name: Deploy to Slate
+        run: |
+          catalyst deploy --only slate:generateinvoice
+
