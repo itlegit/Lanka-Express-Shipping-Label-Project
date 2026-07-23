@@ -27,10 +27,9 @@ jobs:
         run: npm install -g zcatalyst-cli
 
       - name: Deploy to Slate
-        env:
-          CATALYST_DC: EU
         run: |
-          catalyst deploy --only slate:generateinvoice --project 17446000000018001 --org 20113900930 --token ${{ secrets.CATALYST_TOKEN }}
+          catalyst deploy --only slate:generateinvoice --project 17446000000018001 --org 20113900930 --token ${{ secrets.CATALYST_TOKEN }} --dc eu
+
 
 
 
