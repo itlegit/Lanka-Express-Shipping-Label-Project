@@ -28,7 +28,8 @@ jobs:
 
       - name: Deploy to Slate
         run: |
-          catalyst deploy --only slate:generateinvoice --token ${{ secrets.CATALYST_TOKEN }}
+          catalyst deploy --only slate:generateinvoice --project 17446000000018001 --org 20113900930 --token ${{ secrets.CATALYST_TOKEN }}
+
 
 
 
