@@ -26,24 +26,9 @@ jobs:
       - name: Install Catalyst CLI
         run: npm install -g zcatalyst-cli
 
-      - name: Authenticate Catalyst CLI
-        env:
-          CLIENT_ID: ${{ secrets.CATALYST_CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.CATALYST_CLIENT_SECRET }}
-          REFRESH_TOKEN: ${{ secrets.CATALYST_REFRESH_TOKEN }}
-        run: |
-          mkdir -p ~/.catalyst-cli
-          mkdir -p ~/.config/zcatalyst-cli
-          mkdir -p ~/.config/configstore
-          
-          # Write credentials to all potential CLI paths
-          JSON_CONTENT='{"client_id":"'"$CLIENT_ID"'","client_secret":"'"$CLIENT_SECRET"'","refresh_token":"'"$REFRESH_TOKEN"'"}'
-          echo "$JSON_CONTENT" > ~/.catalyst-cli/config.json
-          echo "$JSON_CONTENT" > ~/.config/zcatalyst-cli/config.json
-          echo "$JSON_CONTENT" > ~/.config/configstore/zcatalyst-cli.json
-
       - name: Deploy to Slate
         run: |
-          catalyst deploy --only slate:generateinvoice
+          catalyst deploy --only slate:generateinvoice --token ${{ secrets.CATALYST_TOKEN }}
+
 
 
