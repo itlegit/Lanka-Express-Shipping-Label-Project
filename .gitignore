@@ -1,4 +1,5 @@
 node_modules/
-.catalystrc
-package-lock.json
-package.json
+/.catalystrc
+/package-lock.json
+/package.json
+

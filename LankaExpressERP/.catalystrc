@@ -1,0 +1,36 @@
+{
+  "defaults": {
+    "project": 1,
+    "env": 1
+  },
+  "actives": {
+    "project": 1,
+    "env": 1
+  },
+  "projects": [
+    {
+      "idx": 1,
+      "id": "17446000000018001",
+      "name": "LankaExpressPrintRecipt",
+      "domain": {
+        "id": "30041448838",
+        "name": "lankaexpressprintrecipt-20113900930.development"
+      },
+      "timezone": "Europe/Rome",
+      "env": [
+        {
+          "idx": 1,
+          "id": "20113900930",
+          "name": "Development",
+          "type": 3
+        },
+        {
+          "idx": 2,
+          "id": "30041763463",
+          "name": "Production",
+          "type": 1
+        }
+      ]
+    }
+  ]
+}
